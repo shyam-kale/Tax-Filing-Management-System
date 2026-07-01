@@ -1,0 +1,15 @@
+Place the MySQL JDBC connector JAR file here.
+
+File name must be exactly:  mysql-connector-java.jar
+
+Download from:
+  https://dev.mysql.com/downloads/connector/j/
+
+Steps:
+  1. Go to the link above
+  2. Select "Platform Independent" from the dropdown
+  3. Download the ZIP file
+  4. Extract it
+  5. Copy the file named  mysql-connector-java-X.X.X.jar
+  6. Rename it to        mysql-connector-java.jar
+  7. Place it in this folder (lib/)

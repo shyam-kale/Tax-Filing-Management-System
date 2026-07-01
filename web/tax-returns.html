@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax Returns — Tax Filing System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">📝 Tax Returns</div>
+      <div class="topbar-right"><span id="topbar-user" style="font-size:.82rem;color:var(--text-muted)"></span></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>Tax Return Filing</h1>
+        <button class="btn btn-primary" onclick="openModal('returnModal')">➕ New Tax Return</button>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+        <div class="kpi-card"><div class="kpi-icon blue">📝</div><div class="kpi-body"><div class="kpi-value" id="totalReturns">—</div><div class="kpi-label">Total Returns</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon yellow">⏳</div><div class="kpi-body"><div class="kpi-value" id="draftReturns">—</div><div class="kpi-label">Drafts</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon green">✅</div><div class="kpi-body"><div class="kpi-value" id="submittedReturns">—</div><div class="kpi-label">Submitted</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon red">💰</div><div class="kpi-body"><div class="kpi-value" id="totalDue">—</div><div class="kpi-label">Total Tax Due</div></div></div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Return #</th><th>Period</th><th>Total Income</th><th>Total Expenses</th>
+              <th>Taxable Income</th><th>Tax Liability</th><th>Tax Paid</th><th>Tax Due</th>
+              <th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="returnTable"><tr class="loading-row"><td colspan="10"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Tax Return Modal -->
+<div class="modal-overlay" id="returnModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="returnModalTitle">📝 New Tax Return</h3>
+      <button class="btn-close" onclick="closeModal('returnModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="returnId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tax Period *</label>
+          <select id="ret_period" required></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Total Income (₹) *</label>
+          <input type="number" id="ret_income" min="0" step="0.01" value="0" oninput="calcReturnTotals()">
+        </div>
+        <div class="form-group">
+          <label>Total Expenses (₹)</label>
+          <input type="number" id="ret_expenses" min="0" step="0.01" value="0" oninput="calcReturnTotals()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tax Already Paid (₹)</label>
+          <input type="number" id="ret_paid" min="0" step="0.01" value="0" oninput="calcReturnTotals()">
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--surface2);margin-top:8px;padding:16px">
+        <div class="card-title" style="margin-bottom:12px">📊 Tax Calculation (@ 18% flat rate)</div>
+        <div class="summary-row"><span>Total Income</span><span id="calc_income">₹0.00</span></div>
+        <div class="summary-row"><span>Total Expenses</span><span id="calc_expenses">₹0.00</span></div>
+        <div class="summary-row"><span>Taxable Income</span><span id="calc_taxable">₹0.00</span></div>
+        <div class="summary-row"><span>Tax Liability (18%)</span><span id="calc_liability">₹0.00</span></div>
+        <div class="summary-row"><span>Tax Already Paid</span><span id="calc_paid">₹0.00</span></div>
+        <div class="summary-row total"><span>Tax Due</span><span id="calc_due" style="color:var(--danger)">₹0.00</span></div>
+      </div>
+
+      <div class="form-group" style="margin-top:16px">
+        <label>Notes</label>
+        <textarea id="ret_notes" rows="2" placeholder="Any additional notes"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('returnModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveReturn()">💾 Save Draft</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Return Modal -->
+<div class="modal-overlay" id="viewReturnModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="viewReturnTitle">Tax Return Details</h3>
+      <button class="btn-close" onclick="closeModal('viewReturnModal')">✕</button>
+    </div>
+    <div class="modal-body" id="viewReturnBody"></div>
+    <div class="modal-footer" id="viewReturnFooter">
+      <button class="btn btn-secondary" onclick="closeModal('viewReturnModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/app.js"></script>
+<script src="js/tax-returns.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+

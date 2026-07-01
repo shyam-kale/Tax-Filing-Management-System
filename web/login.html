@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Tax Filing System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-circle">🏦</div>
+      <h1>Tax Filing System</h1>
+      <p>Enterprise Financial Management</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <div id="loginError" class="hidden" style="background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:10px 14px;margin-bottom:14px;font-size:.82rem;color:#991b1b;"></div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <span id="loginBtnText">Sign In</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <strong>Demo credentials:</strong><br>
+      admin / Admin@123 &nbsp;|&nbsp; accountant1 / Acc@1234
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errDiv = document.getElementById('loginError');
+  errDiv.classList.add('hidden');
+  btn.disabled = true;
+  document.getElementById('loginBtnText').textContent = 'Signing in…';
+
+  const body = new URLSearchParams({
+    username: document.getElementById('username').value.trim(),
+    password: document.getElementById('password').value
+  });
+
+  try {
+    const res  = await fetch('/api/auth/login', { method: 'POST', body });
+    const data = await res.json();
+    if (data.success) {
+      localStorage.setItem('tfms_user', JSON.stringify(data.user));
+      window.location.href = 'dashboard.html';
+    } else {
+      errDiv.textContent = data.message || 'Invalid credentials';
+      errDiv.classList.remove('hidden');
+    }
+  } catch(err) {
+    errDiv.textContent = 'Connection error. Make sure the server is running.';
+    errDiv.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    document.getElementById('loginBtnText').textContent = 'Sign In';
+  }
+});
+</script>
+<script src="js/three.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+

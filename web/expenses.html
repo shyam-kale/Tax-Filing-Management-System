@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expenses — Tax Filing System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">📋 Expenses</div>
+      <div class="topbar-right"><span id="topbar-user" style="font-size:.82rem;color:var(--text-muted)"></span></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>Expense Management</h1>
+        <button class="btn btn-primary" onclick="openExpenseModal()">➕ Add Expense</button>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+        <div class="kpi-card"><div class="kpi-icon red">💸</div><div class="kpi-body"><div class="kpi-value" id="totalAmt">—</div><div class="kpi-label">Total Expenses</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon green">✅</div><div class="kpi-body"><div class="kpi-value" id="approvedAmt">—</div><div class="kpi-label">Approved</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon yellow">⏳</div><div class="kpi-body"><div class="kpi-value" id="pendingAmt">—</div><div class="kpi-label">Pending Approval</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon cyan">🧾</div><div class="kpi-body"><div class="kpi-value" id="taxAmt">—</div><div class="kpi-label">Tax (Input Credit)</div></div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;padding:16px 20px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="searchInput" placeholder="🔍  Search expenses…" style="max-width:240px" oninput="filterExpenses()">
+          <select id="catFilter" onchange="filterExpenses()" style="max-width:200px">
+            <option value="">All Categories</option>
+          </select>
+          <select id="approvedFilter" onchange="filterExpenses()" style="max-width:160px">
+            <option value="">All Status</option>
+            <option value="1">Approved</option>
+            <option value="0">Pending</option>
+          </select>
+          <span id="expCount" style="font-size:.82rem;color:var(--text-muted);margin-left:auto"></span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Date</th><th>Category</th><th>Description</th>
+              <th>Amount</th><th>Tax</th><th>Reference</th><th>Approved</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="expTable"><tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Expense Modal -->
+<div class="modal-overlay" id="expModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="expModalTitle">Add Expense</h3>
+      <button class="btn-close" onclick="closeModal('expModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="expId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="exp_cat" required></select>
+        </div>
+        <div class="form-group">
+          <label>Expense Date *</label>
+          <input type="date" id="exp_date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <input type="text" id="exp_desc" placeholder="Brief description" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (₹) *</label>
+          <input type="number" id="exp_amount" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="form-group">
+          <label>Tax Amount (₹)</label>
+          <input type="number" id="exp_tax" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Reference Number</label>
+        <input type="text" id="exp_ref" placeholder="Bill / Receipt No.">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('expModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveExpense()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/app.js"></script>
+<script src="js/expenses.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+

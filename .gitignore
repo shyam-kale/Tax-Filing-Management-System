@@ -1,0 +1,20 @@
+# Compiled classes
+out/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Secrets (never commit)
+*.env
+*.pem
+*.key
+
+# Logs
+*.log

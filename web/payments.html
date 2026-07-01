@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments — Tax Filing System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">💳 Payments</div>
+      <div class="topbar-right"><span id="topbar-user" style="font-size:.82rem;color:var(--text-muted)"></span></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>Payment Records</h1>
+        <button class="btn btn-primary" onclick="openModal('payModal')">➕ Record Payment</button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+        <div class="kpi-card"><div class="kpi-icon green">💰</div><div class="kpi-body"><div class="kpi-value" id="totalPaid">—</div><div class="kpi-label">Total Collected</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon yellow">⏳</div><div class="kpi-body"><div class="kpi-value" id="totalPending">—</div><div class="kpi-label">Pending</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon blue">🔢</div><div class="kpi-body"><div class="kpi-value" id="totalTxn">—</div><div class="kpi-label">Transactions</div></div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;padding:16px 20px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="searchInput" placeholder="🔍  Search payment / invoice…" style="max-width:260px" oninput="filterPayments()">
+          <select id="methodFilter" onchange="filterPayments()" style="max-width:180px">
+            <option value="">All Methods</option>
+            <option>BANK_TRANSFER</option><option>CHEQUE</option>
+            <option>CASH</option><option>ONLINE</option><option>CREDIT_CARD</option>
+          </select>
+          <select id="statusFilter" onchange="filterPayments()" style="max-width:160px">
+            <option value="">All Status</option>
+            <option>COMPLETED</option><option>PENDING</option><option>FAILED</option><option>REFUNDED</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Payment #</th><th>Invoice #</th><th>Amount</th>
+              <th>Date</th><th>Method</th><th>Reference</th><th>Status</th>
+            </tr></thead>
+            <tbody id="payTable"><tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Record Payment Modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💳 Record Payment</h3>
+      <button class="btn-close" onclick="closeModal('payModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Link to Invoice (optional)</label>
+        <select id="pay_invoiceId">
+          <option value="">— None (Direct/Tax Payment) —</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (₹) *</label>
+          <input type="number" id="pay_amount" placeholder="0.00" min="0.01" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Payment Date *</label>
+          <input type="date" id="pay_date" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Payment Method *</label>
+          <select id="pay_method" required>
+            <option value="">— Select —</option>
+            <option value="BANK_TRANSFER">Bank Transfer</option>
+            <option value="CHEQUE">Cheque</option>
+            <option value="CASH">Cash</option>
+            <option value="ONLINE">Online</option>
+            <option value="CREDIT_CARD">Credit Card</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reference Number</label>
+          <input type="text" id="pay_ref" placeholder="UTR / Cheque No.">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="pay_notes" rows="2" placeholder="Optional notes"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('payModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePayment()">💾 Record Payment</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/app.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+

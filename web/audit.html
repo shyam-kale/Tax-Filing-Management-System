@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit Logs — Tax Filing System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">🔍 Audit Trail</div>
+      <div class="topbar-right"><span id="topbar-user" style="font-size:.82rem;color:var(--text-muted)"></span></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>Audit Logs</h1>
+        <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted)">
+          <span>🔒 Admin only</span>
+          <button class="btn btn-secondary btn-sm" onclick="loadAudit()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;padding:16px 20px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="searchInput" placeholder="🔍  Search action / user / table…" style="max-width:280px" oninput="filterLogs()">
+          <select id="actionFilter" onchange="filterLogs()" style="max-width:200px">
+            <option value="">All Actions</option>
+            <option>LOGIN</option><option>LOGIN_FAILED</option><option>LOGOUT</option>
+            <option>CREATE_INVOICE</option><option>UPDATE_INVOICE_STATUS</option>
+            <option>CREATE_CLIENT</option><option>UPDATE_CLIENT</option>
+            <option>RECORD_PAYMENT</option><option>CREATE_TAX_RETURN</option>
+            <option>SUBMIT_TAX_RETURN</option><option>CREATE_EXPENSE</option>
+            <option>APPROVE_EXPENSE</option><option>CREATE_USER</option>
+          </select>
+          <span id="logCount" style="font-size:.82rem;color:var(--text-muted);margin-left:auto"></span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Timestamp</th><th>User</th><th>Action</th>
+              <th>Table</th><th>Record ID</th><th>Old Value</th><th>New Value</th><th>IP</th>
+            </tr></thead>
+            <tbody id="auditTable"><tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/app.js"></script>
+<script src="js/audit.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+
